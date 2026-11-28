@@ -4,9 +4,18 @@
 
 Este documento apresenta os próximos grandes marcos planejados para o **Hexen Map**, priorizando melhorias práticas de exploração solicitadas pela comunidade, automação não invasiva e estabilização de sistemas.
 
+**Atualização de estado — 16/11/2026:** o usuário confirmou o funcionamento do exportador nas duas plataformas e o reconhecimento dos mapas, incluindo os subterrâneos, no escopo atual. Essas frentes passam para manutenção e proteção contra regressões; uma nova validação geral não é pré-requisito para os próximos recursos.
+
+| Frente | Estado atual |
+| --- | --- |
+| Exportador AppSample / HoYoLAB | Implementado e validado pelo usuário no escopo atual |
+| Reconhecimento de mapas e camadas subterrâneas | Validado pelo usuário no escopo atual |
+| Temporizadores de recursos | Próximo marco proposto; qualificar as regras e integrar o motor existente |
+| Rotas de farm guiadas | Marco seguinte proposto; começar por rotas curadas e avanço manual |
+
 ---
 
-## 🎯 Próximos Grandes Recursos
+## 🎯 Estado das Frentes e Próximos Recursos
 
 ### 1. 🌿 Rotas de Farm Guiadas (Materiais, Baús e Artefatos)
 - **Rotas Passo a Passo no Overlay:** Visualização sequencial e interativa de rotas otimizadas sobre o minimapa e o mapa expandido.
@@ -30,16 +39,22 @@ Este documento apresenta os próximos grandes marcos planejados para o **Hexen M
 ---
 
 ### 3. 🌐 Integração com o Mapa Oficial da HoYoverse (HoYoLAB)
-- **Sincronização de Baús e Marcações Oficiais:** Possibilidade de importar itens coletados, óculos e desafios registrados diretamente na conta do Mapa Interativo Oficial da HoYoLAB.
-- **Arquitetura 100% Segura e Não Invasiva:** Leitura transparente sem solicitar credenciais confidenciais ou violar termos de serviço.
-- **Mesclagem Inteligente de Fontes:** Integração contínua entre progresso do AppSample, dados da HoYoLAB oficial e marcações feitas diretamente pelo Hexen Map, com prévia, detecção de conflitos e backup automático.
+
+**Status: exportador implementado e validado pelo usuário em 16/11/2026, nas duas plataformas atendidas.**
+
+- **Entregue:** exportação dos coletados do AppSample e HoYoLAB, conversão dos IDs suportados e importação no aplicativo com prévia, confirmação e backup.
+- **Manutenção:** preservar esse funcionamento ao atualizar sites, navegadores, catálogo e correspondências entre IDs. Os cenários validados devem alimentar os testes de regressão.
+- **Evoluções futuras:** ampliação de cobertura e melhorias na experiência de importação. Sincronização contínua ou bidirecional seria uma funcionalidade nova e não faz parte desse aceite.
 
 ---
 
 ### 4. 🕳️ Correção e Calibração dos Mapas Subterrâneos (Cavernas Multicamadas)
-- **Resolução de Desalinhamentos em Cavernas:** Correção de bugs de sincronia de coordenadas nos mapas com múltiplas elevações (Sumeru, Deserto, Minas Subterrâneas do Despenhadeiro, Enkanomiya e Mar do Passado).
-- **Refinamento do Detector de Cavernas (`underground_detector`):** Redução de falsos positivos na transição entre superfície e túneis profundos.
-- **Troca Automática de Camada (Andares):** Alinhamento contínuo dos pins com a camada vertical exata onde o jogador se encontra, evitando confusão entre superfície e subsolo.
+
+**Status: reconhecimento de mapas, incluindo os subterrâneos e suas camadas no escopo atual, validado pelo usuário em 16/11/2026.**
+
+- **Entregue e validado:** reconhecimento e alinhamento dos mapas subterrâneos atualmente atendidos.
+- **Manutenção:** conservar os resultados aceitos ao modificar reconhecimento, captura ou referências visuais.
+- **Expansões futuras:** novas áreas e referências adicionais serão tratadas como ampliações de cobertura, sem reabrir genericamente a etapa já validada.
 
 ---
 
@@ -47,9 +62,9 @@ Este documento apresenta os próximos grandes marcos planejados para o **Hexen M
 
 ```mermaid
 flowchart TD
-    A["Fase 1: Estabilização dos Mapas Subterrâneos<br>• Calibração de coordenadas Z e cavernas<br>• Correção de transições de túneis"] --> B["Fase 2: Temporizadores de Reset (Respawn Timers)<br>• Flores e especialidades (48h)<br>• Minérios (24h/48h/72h)<br>• Reset diário de servidor (04:00)"]
-    B --> C["Fase 3: Rotas de Farm Guiadas<br>• Trilhas sequenciais no minimapa<br>• Rotas de baús, especialidades e artefatos"]
-    C --> D["Fase 4: Sincronização HoYoLAB Oficial<br>• Importador e mesclagem de coletas oficiais<br>• Compatibilidade mista HoYoLAB + AppSample"]
+    A["Base validada pelo usuário<br>• Exportador nas duas plataformas<br>• Reconhecimento de mapas subterrâneos"] --> B["Próximo marco proposto: Temporizadores<br>• Conferir regras por recurso e servidor<br>• Integrar prazos e estados dos pins"]
+    B --> C["Marco seguinte proposto: Rotas Guiadas<br>• Rotas curadas e avanço manual<br>• Evoluir com coletas confirmadas"]
+    A -.-> D["Manutenção contínua<br>• Regressões e compatibilidade<br>• Novas áreas como expansão de cobertura"]
 ```
 
 ---
